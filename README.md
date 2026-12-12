@@ -4,7 +4,7 @@ An end-to-end supervised Machine Learning pipeline built to predict loan approva
 
 ---
 
-Dataset Overview
+## Dataset Overview
 * **Total Records:** 1,000 loan applications
 * **Original Features:** 20 columns (`Applicant_ID` dropped during preprocessing; 28 features after One-Hot Encoding)
 * **Target Variable:** `Loan_Approved` (`No` / `Yes`)
@@ -13,9 +13,9 @@ Dataset Overview
 
 ---
 
- Project Workflow
+## Project Workflow
 
-1. Data Preprocessing & Feature Engineering
+### 1. Data Preprocessing & Feature Engineering
 * **Missing Value Imputation:**
   * Numerical features imputed using `SimpleImputer(strategy="median")`
   * Categorical features imputed using `SimpleImputer(strategy="most_frequent")`
@@ -29,22 +29,22 @@ Dataset Overview
 
 ---
 
- 2. Exploratory Data Analysis (EDA)
+### 2. Exploratory Data Analysis (EDA)
 
- 1. Loan Approval Distribution
-![Loan Approval Distribution](loan_approval_distribution.png)
+#### 1. Loan Approval Distribution
+![Loan Approval Distribution](project_charts/loan_approval_distribution.png)
 * The target classes show a **70.2% rejection rate** (702) vs. a **29.8% approval rate** (298).
 
- 2. Loan Purpose Breakdown
-![Loan Purpose Pie Chart](loan_purpose.png)
-![Loan Purpose Bar Chart](loan_purpose_count.png)
+#### 2. Loan Purpose Breakdown
+![Loan Purpose Pie Chart](project_charts/loan_purpose.png)
+![Loan Purpose Bar Chart](project_charts/loan_purpose_count.png)
 * **Business loans** represent the largest applicant segment (252), followed by Car (199), Home (190), Education (181), and Personal (178).
 
- 3. Credit Score vs. Loan Approval
-![Credit Score vs Loan Approval](loan_approval_based_on_credit_card.png)
+#### 3. Credit Score vs. Loan Approval
+![Credit Score vs Loan Approval](project_charts/loan_approval_based_on_credit_card.png)
 * Applicants with higher credit scores exhibit significantly higher approval likelihood compared to lower credit score brackets.
 
- 4. Top Feature Correlations with `Loan_Approved`
+#### 4. Top Feature Correlations with `Loan_Approved`
 
 | Feature | Correlation | Impact |
 | :--- | :---: | :--- |
@@ -56,7 +56,7 @@ Dataset Overview
 
 ---
 
-Model Evaluation & Results
+## Model Evaluation & Results
 
 Both models were evaluated on the 20% unseen test set (200 samples):
 
@@ -65,21 +65,22 @@ Both models were evaluated on the 20% unseen test set (200 samples):
 | **Logistic Regression** | **86.5%** | 78.33% | **77.05%** | `[[126, 13], [14, 47]]` |
 | **Gaussian Naive Bayes** | **86.5%** | **80.36%** | 73.77% | `[[128, 11], [16, 45]]` |
 
- Key Takeaways
+### Key Takeaways
 * Both classifiers achieve **86.5% overall accuracy**.
 * **Logistic Regression** provides slightly better **Recall (77.05%)**, capturing more eligible borrowers with fewer false negatives (14 vs. 16).
 * **Gaussian Naive Bayes** achieves higher **Precision (80.36%)**, minimizing false approvals (11 vs. 13).
 
 ---
 
- Repository Structure
+## Repository Structure
 
 ```text
 CreditWise-Loan-System/
-├── loan_approval_distribution.png
-├── loan_purpose.png
-├── loan_purpose_count.png
-├── loan_approval_based_on_credit_card.png
+├── project_charts/
+│   ├── loan_approval_distribution.png
+│   ├── loan_purpose.png
+│   ├── loan_purpose_count.png
+│   └── loan_approval_based_on_credit_card.png
 ├── loan_approval_data.csv
 ├── loan_approval_2.ipynb
 └── README.md
@@ -106,6 +107,11 @@ Run the notebook:
 
 Bash
 jupyter notebook loan_approval_2.ipynb
+ 
+
+
+
+
 
 
 
